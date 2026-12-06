@@ -1,0 +1,10 @@
+# Terraform sensitive state files
+*.tfstate
+*.tfstate.*
+
+# Terraform local plugins
+.terraform/
+.terraform.lock.hcl
+
+# Lambda zip payloads
+*.zip
