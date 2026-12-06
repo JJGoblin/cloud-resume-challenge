@@ -3,47 +3,61 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>John Jones -Cloud Resume, CI/CD Automated!</title>
-<link rel="stylesheet" href="style.css">
+    <title>John Jones | Cloud Engineer</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
 </head>
 <body>
-<h1>John Jones</h1>
-<h2>Cloud Engineering & IT Professional</h2>
-    
-    <section>
-        <h3>Experience</h3>
-        <ul>
-            <li><strong>IT Technical Support Specialist</strong> - Provided helpdesk troubleshooting and network support for small businesses.</li>
-            <li><strong>U.S. Army</strong> - Armorer and Gunsmith.</li>
-        </ul>
-    </section>
+    <div class="container">
+        <header>
+            <h1>John Jones</h1>
+            <h2>Cloud Engineering & IT Professional</h2>
+            <p class="contact-links">
+                <a href="mailto:johnjonesbewd@gmail.com">johnjonesbewd@gmail.com</a> • 
+                <a href="https://github.com/JJGoblin" target="_blank">github.com/JJGoblin</a>
+            </p>
+        </header>
 
-    <section>
-        <h3>Certifications & Studies</h3>
-        <ul>
-            <li>AWS Certified Solutions Architect - Associate (In Progress)</li>
-            <li>Technical Support Fundamentals</li>
-        <p>Page Views: <span id="view-counter">Loading...</span></p>
-        </ul>
-    </section>
-<script src="main.js"></script>
-<script>
-    // Replace with your exact API Gateway Invoke URL
-    const apiUrl = "https://pl4pk1ojlf.execute-api.us-east-1.amazonaws.com/prod/counter";
-    async function updateCounter() {
-        try {
-            let response = await fetch(apiUrl, {
-                method: 'POST'
-            });
-            let data = await response.json();
-            document.getElementById('view-counter').innerText = data;
-        } catch (error) {
-            console.error("Error fetching view count:", error);
-            document.getElementById('view-counter').innerText = "Unavailable";
+        <section class="card">
+            <h3>Cloud Projects</h3>
+            <p><strong>Cloud Resume Challenge</strong> (site built from scratch: S3 storage, Route 53 directions, CloudFront secure front door, working visitor counter via API Gateway → Lambda → DynamoDB)</p>
+            <p><strong>CI/CD Pipeline</strong> (GitHub Actions — push a change, it deploys itself)</p>
+            <p><strong>Terraform Rebuild</strong> (the whole backend from one blueprint, main.tf in the repo)</p>
+        </section>
+
+        <section class="card">
+            <h3>Technical Skills</h3>
+            <p><strong>Working with now:</strong> AWS (S3, CloudFront, Route 53, Lambda, DynamoDB, API Gateway), Git/GitHub, GitHub Actions, Terraform, Python, Linux, Bash</p>
+            <p><strong>Learning now:</strong> SAA-C03, exam January 2027</p>
+        </section>
+
+        <section class="card">
+            <h3>Experience</h3>
+            <ul>
+                <li><strong>IT Technical Support Specialist</strong> - Provided helpdesk troubleshooting and network support for small businesses.</li>
+                <li><strong>U.S. Army</strong> - Armorer and Gunsmith.</li>
+            </ul>
+        </section>
+        
+        <div class="counter-badge">
+            Page Views: <span id="counter">Loading...</span>
+        </div>
+    </div>
+
+    <script src="main.js"></script>
+    <script>
+        // Your exact Terraform API Gateway Invoke URL
+        const apiUrl = "https://pl4pkiojlf.execute-api.us-east-1.amazonaws.com/prod/counter";
+        async function updateCounter() {
+            try {
+                let response = await fetch(apiUrl, { method: 'POST' });
+                let data = await response.text();
+                document.getElementById("counter").innerText = data;
+            } catch (error) {
+                console.error("Error:", error);
+            }
         }
-    }
-
-    updateCounter();
-</script>
+        updateCounter();
+    </script>
 </body>
 </html>
