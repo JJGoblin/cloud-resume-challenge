@@ -55,3 +55,11 @@ h3 {
     margin: 30px auto;
     border: 1px solid #333;
 }
+
+.diagram {
+    max-width: 100%;
+    height: auto;
+    border-radius: 4px;
+    margin: 15px 0;
+    border: 1px solid #333;
+}
