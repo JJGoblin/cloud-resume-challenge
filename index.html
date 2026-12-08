@@ -47,18 +47,18 @@
         </div>
     </div>
 
-    <script>
-        // The perfectly corrected API URL
-        const apiUrl = "https://p14pk1ojlf.execute-api.us-east-1.amazonaws.com/prod/counter";
-        async function updateCounter() {
-            try {
-                let response = await fetch('https://rjhgcq83pl.execute-api.us-east-1.amazonaws.com/prod/counter')
-                let data = await response.text();
-                document.getElementById("counter").innerText = data;
-            } catch (error) {
-                console.error("Error:", error);
-            }
+   <script>
+    const apiUrl = "https://rjhgcq83pl.execute-api.us-east-1.amazonaws.com/prod/counter";
+
+    async function updateCounter() {
+        try {
+            let response = await fetch(apiUrl);
+            let data = await response.text();
+            document.getElementById("counter").innerText = data;
+        } catch (error) {
+            console.error("Error:", error);
         }
+    }
         updateCounter();
     </script>
 </body>
